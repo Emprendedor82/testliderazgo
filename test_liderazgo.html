@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test de Liderazgo - Los Seis Sombreros para Pensar</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-text-primary: #2c2c2a;
+            --color-text-secondary: #888780;
+            --color-background-primary: #ffffff;
+            --color-background-secondary: #f1efe8;
+            --color-border-tertiary: rgba(95, 94, 90, 0.15);
+            --color-border-secondary: rgba(95, 94, 90, 0.3);
+            --border-radius-md: 8px;
+            --border-radius-lg: 12px;
+            --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-text-primary: #f1efe8;
+                --color-text-secondary: #b4b2a9;
+                --color-background-primary: #1a1a19;
+                --color-background-secondary: #2c2c2a;
+                --color-border-tertiary: rgba(200, 200, 200, 0.15);
+                --color-border-secondary: rgba(200, 200, 200, 0.3);
+            }
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-sans);
+            background: var(--color-background-primary);
+            color: var(--color-text-primary);
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 1.5rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 500;
+            margin: 0 0 0.5rem;
+            color: var(--color-text-primary);
+        }
+
+        .header p {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            margin: 0;
+        }
+
+        .test-section {
+            display: none;
+            flex: 1;
+        }
+
+        .test-section.active {
+            display: block;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: var(--color-background-secondary);
+            border-radius: 2px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #378ADD, #639922);
+            transition: width 0.3s ease;
+        }
+
+        .question-container {
+            margin-bottom: 1.5rem;
+        }
+
+        .question-text {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--color-text-primary);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            padding: 12px 14px;
+            border: 0.5px solid var(--color-border-tertiary);
+            border-radius: var(--border-radius-md);
+            background: var(--color-background-primary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 14px;
+            color: var(--color-text-primary);
+            text-align: left;
+            font-family: var(--font-sans);
+        }
+
+        .option:hover {
+            border-color: var(--color-border-secondary);
+            background: var(--color-background-secondary);
+        }
+
+        .option.selected {
+            border: 2px solid #378ADD;
+            background: var(--color-background-secondary);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 1.5rem;
+        }
+
+        button {
+            flex: 1;
+            padding: 10px 16px;
+            border: 0.5px solid var(--color-border-secondary);
+            border-radius: var(--border-radius-md);
+            background: transparent;
+            color: var(--color-text-primary);
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            font-family: var(--font-sans);
+        }
+
+        button:hover {
+            border-color: var(--color-border-secondary);
+            background: var(--color-background-secondary);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .results-container {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .hat-result {
+            padding: 1.25rem;
+            border: 0.5px solid var(--color-border-tertiary);
+            border-radius: var(--border-radius-lg);
+            background: var(--color-background-primary);
+        }
+
+        .hat-rank {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+        }
+
+        .rank-1 {
+            background: #FFF8DC;
+            color: #854F0B;
+        }
+
+        .rank-2 {
+            background: #E8E8E8;
+            color: #5F5E5A;
+        }
+
+        .rank-3 {
+            background: #E8D8C0;
+            color: #633806;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .rank-1 {
+                background: rgba(255, 193, 7, 0.2);
+                color: #FFD54F;
+            }
+
+            .rank-2 {
+                background: rgba(200, 200, 200, 0.2);
+                color: #B0AFAA;
+            }
+
+            .rank-3 {
+                background: rgba(205, 127, 50, 0.2);
+                color: #D4A574;
+            }
+        }
+
+        .hat-name {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--color-text-primary);
+            margin: 0.5rem 0;
+        }
+
+        .hat-description {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+            margin: 0.5rem 0;
+        }
+
+        .hat-score {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--color-text-primary);
+            margin-top: 0.75rem;
+        }
+
+        .feedback-text {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: var(--color-background-secondary);
+            border-radius: var(--border-radius-md);
+        }
+
+        .conclusion {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 0.5px solid var(--color-border-tertiary);
+        }
+
+        .conclusion p {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Test de Liderazgo</h1>
+            <p>Descubre tu estilo de pensamiento y liderazgo dominante</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <!-- Test Section -->
+        <div class="test-section active" id="testSection">
+            <div class="question-container">
+                <div class="question-text" id="questionText"></div>
+                <div class="options" id="optionsContainer"></div>
+            </div>
+            <div class="button-group">
+                <button id="prevBtn" style="display: none;">← Anterior</button>
+                <button id="nextBtn">Siguiente →</button>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="test-section" id="resultsSection">
+            <div style="scroll-behavior: smooth;">
+                <h2 style="font-size: 20px; font-weight: 500; text-align: center; margin-bottom: 1.5rem; color: var(--color-text-primary);">Tu Perfil de Pensamiento</h2>
+                <div class="results-container" id="resultsContainer"></div>
+                
+                <div style="margin-top: 2rem; padding: 1.5rem; background: var(--color-background-secondary); border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-tertiary);">
+                    <h3 style="font-size: 16px; font-weight: 500; color: var(--color-text-primary); margin-top: 0;">Informe Detallado</h3>
+                    <div id="detailedReport" style="font-size: 14px; line-height: 1.8; color: var(--color-text-secondary);"></div>
+                </div>
+
+                <div style="margin-top: 1.5rem; padding: 1.5rem; background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg);">
+                    <h3 style="font-size: 16px; font-weight: 500; color: var(--color-text-primary); margin-top: 0;">Recomendaciones para tu Desarrollo</h3>
+                    <div id="recommendations" style="font-size: 14px; line-height: 1.8; color: var(--color-text-secondary);"></div>
+                </div>
+
+                <div style="margin-top: 1.5rem; padding: 1.5rem; background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg);">
+                    <h3 style="font-size: 16px; font-weight: 500; color: var(--color-text-primary); margin-top: 0;">Dinámicas de Equipo</h3>
+                    <div id="teamDynamics" style="font-size: 14px; line-height: 1.8; color: var(--color-text-secondary);"></div>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 0.5px solid var(--color-border-tertiary);">
+                    <p style="font-size: 13px; color: var(--color-text-secondary); margin: 0;">Los seis sombreros son complementarios. La verdadera excelencia viene de saber usar todos ellos en el momento adecuado.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                text: "Frente a un problema en tu equipo, tu primer instinto es:",
+                options: [
+                    { text: "Recopilar todos los hechos y datos disponibles", hat: "white" },
+                    { text: "Evaluar si la solución funcionará y sus riesgos", hat: "black" },
+                    { text: "Explorar ideas creativas e innovadoras", hat: "green" },
+                    { text: "Considerar cómo se siente el equipo al respecto", hat: "red" },
+                    { text: "Dirigir la conversación hacia la solución óptima", hat: "blue" }
+                ]
+            },
+            {
+                text: "En una reunión de brainstorming, típicamente tú:",
+                options: [
+                    { text: "Aportas crítica constructiva y señalas debilidades", hat: "black" },
+                    { text: "Apoyas a los demás emocionalmente en sus ideas", hat: "red" },
+                    { text: "Busco datos que apoyen o contradigan las propuestas", hat: "white" },
+                    { text: "Sugiero formas completamente nuevas de ver el problema", hat: "green" },
+                    { text: "Me enfoco en mantener el orden y la estructura", hat: "blue" }
+                ]
+            },
+            {
+                text: "Cuando tomas una decisión importante, valoras más:",
+                options: [
+                    { text: "Las intuiciones y lo que sientes que es correcto", hat: "red" },
+                    { text: "La lógica, los datos y el análisis racional", hat: "white" },
+                    { text: "Qué alternativas existen aún sin explorar", hat: "green" },
+                    { text: "Mantener consistencia y evitar errores", hat: "black" },
+                    { text: "Que todos estén alineados en una dirección clara", hat: "blue" }
+                ]
+            },
+            {
+                text: "Tu rol ideal en un proyecto sería:",
+                options: [
+                    { text: "Asegurar que avancemos hacia los objetivos finales", hat: "blue" },
+                    { text: "Cuestionar y mejorar constantemente cada aspecto", hat: "black" },
+                    { text: "Crear un ambiente de confianza y motivación", hat: "red" },
+                    { text: "Reimaginar completamente cómo se hace el trabajo", hat: "green" },
+                    { text: "Documentar y verificar todos los hechos relevantes", hat: "white" }
+                ]
+            },
+            {
+                text: "Cuando algo sale mal, tu enfoque inicial es:",
+                options: [
+                    { text: "Entender las emociones y preocupaciones de la gente", hat: "red" },
+                    { text: "Crear un plan claro para recuperarse", hat: "blue" },
+                    { text: "Identificar qué salió mal y prevenir errores futuros", hat: "black" },
+                    { text: "Recopilar información sobre qué exactamente sucedió", hat: "white" },
+                    { text: "Pensar en soluciones completamente nuevas", hat: "green" }
+                ]
+            },
+            {
+                text: "Las personas te buscan típicamente para:",
+                options: [
+                    { text: "Ayudarles a implementar y llevar proyectos a cabo", hat: "blue" },
+                    { text: "Señalar riesgos y problemas potenciales", hat: "black" },
+                    { text: "Ofrecerles apoyo emocional y comprensión", hat: "red" },
+                    { text: "Hechos concretos e información precisa", hat: "white" },
+                    { text: "Ideas innovadoras y perspectivas nuevas", hat: "green" }
+                ]
+            },
+            {
+                text: "Tu mayor frustración en el trabajo es cuando:",
+                options: [
+                    { text: "Hay decisiones impulsivas sin análisis suficiente", hat: "white" },
+                    { text: "Se ignoran riesgos obvios en busca de optimismo", hat: "black" },
+                    { text: "Los procesos son rígidos y no permiten nuevas ideas", hat: "green" },
+                    { text: "La gente se desconecta emocionalmente del trabajo", hat: "red" },
+                    { text: "No hay dirección clara o liderazgo definido", hat: "blue" }
+                ]
+            },
+            {
+                text: "Si pudieras cambiar una cosa en tu equipo, sería:",
+                options: [
+                    { text: "Más creatividad e innovación en nuestro enfoque", hat: "green" },
+                    { text: "Mayor claridad en los roles y responsabilidades", hat: "blue" },
+                    { text: "Más empatía y conexión personal entre miembros", hat: "red" },
+                    { text: "Menos sesgo y más rigor en nuestro análisis", hat: "black" },
+                    { text: "Mejor documentación y transparencia de información", hat: "white" }
+                ]
+            },
+            {
+                text: "En una situación de conflicto, prefieres:",
+                options: [
+                    { text: "Buscar hechos objetivos para resolver la disputa", hat: "white" },
+                    { text: "Escuchar y validar los sentimientos de ambas partes", hat: "red" },
+                    { text: "Identificar lo que salió mal para evitarlo en el futuro", hat: "black" },
+                    { text: "Encontrar una salida creativa que satisfaga a todos", hat: "green" },
+                    { text: "Establecer un proceso claro para resolverlo", hat: "blue" }
+                ]
+            },
+            {
+                text: "Ante un cambio organizacional, tu primer pensamiento es:",
+                options: [
+                    { text: "Qué datos tenemos para justificar este cambio", hat: "white" },
+                    { text: "Cómo se sentirá el equipo con estos cambios", hat: "red" },
+                    { text: "Cómo podemos aprovechar esto para innovar", hat: "green" },
+                    { text: "Cuáles son los riesgos y qué podría salir mal", hat: "black" },
+                    { text: "Cómo comunicaré esto de forma clara a todos", hat: "blue" }
+                ]
+            },
+            {
+                text: "Tu estilo de comunicación natural es:",
+                options: [
+                    { text: "Estructurado, organizado, paso a paso", hat: "blue" },
+                    { text: "Basado en hechos y números", hat: "white" },
+                    { text: "Cálido, considerado, pensando en las personas", hat: "red" },
+                    { text: "Directo, señalando lo que no funciona", hat: "black" },
+                    { text: "Inspirador, mostrando nuevas posibilidades", hat: "green" }
+                ]
+            },
+            {
+                text: "En la búsqueda de soluciones, tiendes a enfocarte en:",
+                options: [
+                    { text: "Cómo implementar de forma ordenada", hat: "blue" },
+                    { text: "Si la solución es segura y sin riesgos", hat: "black" },
+                    { text: "Qué datos respaldan esta decisión", hat: "white" },
+                    { text: "Si todos se sienten bien con la decisión", hat: "red" },
+                    { text: "Si hay formas mejores de hacerlo", hat: "green" }
+                ]
+            },
+            {
+                text: "Cuando recibes retroalimentación crítica, tu reacción inicial es:",
+                options: [
+                    { text: "Preguntarme si fue justificada (hechos)", hat: "white" },
+                    { text: "Sentirme decepcionado o herido", hat: "red" },
+                    { text: "Analizar si tiene razón sobre los riesgos", hat: "black" },
+                    { text: "Ver si hay algo nuevo que aprender", hat: "green" },
+                    { text: "Incorporarla constructivamente en mi mejora", hat: "blue" }
+                ]
+            },
+            {
+                text: "Lo que más te energiza en el trabajo es:",
+                options: [
+                    { text: "Lograr objetivos y ver progreso claro", hat: "blue" },
+                    { text: "Tener razón y prevenir problemas", hat: "black" },
+                    { text: "Ser reconocido por mi contribución emocional", hat: "red" },
+                    { text: "Explorar y descubrir nuevas posibilidades", hat: "green" },
+                    { text: "Entender profundamente cómo funcionan las cosas", hat: "white" }
+                ]
+            },
+            {
+                text: "Ante un proyecto con presupuesto limitado, prefieres:",
+                options: [
+                    { text: "Asignar recursos de forma estratégica", hat: "blue" },
+                    { text: "Analizar dónde se puede ahorrar sin riesgos", hat: "black" },
+                    { text: "Explorar soluciones creativas y económicas", hat: "green" },
+                    { text: "Verificar exactamente dónde va cada peso", hat: "white" },
+                    { text: "Asegurar que el equipo se siente apoyado", hat: "red" }
+                ]
+            },
+            {
+                text: "Tu mayor fortaleza en equipo es tu capacidad de:",
+                options: [
+                    { text: "Mantener el rumbo y alcanzar metas", hat: "blue" },
+                    { text: "Reconocer y amplificar los puntos fuertes de otros", hat: "red" },
+                    { text: "Encontrar y proponer soluciones innovadoras", hat: "green" },
+                    { text: "Ofrecer análisis riguroso y sin atajos", hat: "black" },
+                    { text: "Compilar y presentar información clara", hat: "white" }
+                ]
+            },
+            {
+                text: "Cuando el trabajo es monótono, tiendes a:",
+                options: [
+                    { text: "Buscar nuevas formas de hacerlo más interesante", hat: "green" },
+                    { text: "Enfocarte en hacerlo de forma perfecta", hat: "white" },
+                    { text: "Cumplir con eficiencia y pasar a lo siguiente", hat: "blue" },
+                    { text: "Cuestionar si hay mejores métodos", hat: "black" },
+                    { text: "Buscar conexión y propósito en lo que haces", hat: "red" }
+                ]
+            },
+            {
+                text: "En una negociación importante, tu fortaleza es:",
+                options: [
+                    { text: "Mantener el foco en los objetivos comunes", hat: "blue" },
+                    { text: "Ser honesto sobre emociones e intereses reales", hat: "red" },
+                    { text: "Desmenuzar los detalles y verificar cada punto", hat: "white" },
+                    { text: "Explorar soluciones creativas que benefician a todos", hat: "green" },
+                    { text: "Anticipar y protegerse de riesgos", hat: "black" }
+                ]
+            },
+            {
+                text: "Prefieres trabajar con personas que te permitan:",
+                options: [
+                    { text: "Cuestionar supuestos y mejorar constantemente", hat: "black" },
+                    { text: "Ser creativo y experimentar cosas nuevas", hat: "green" },
+                    { text: "Ser claro en metas y contar con estructura", hat: "blue" },
+                    { text: "Ser auténtico y conectar emocionalmente", hat: "red" },
+                    { text: "Investigar y profundizar en los temas", hat: "white" }
+                ]
+            },
+            {
+                text: "Tu forma de aprender es preferentemente:",
+                options: [
+                    { text: "A través de datos, estudios y análisis", hat: "white" },
+                    { text: "Probando cosas nuevas y experimentando", hat: "green" },
+                    { text: "En relación y conversación con otros", hat: "red" },
+                    { text: "Mediante sistemas y procesos estructurados", hat: "blue" },
+                    { text: "Analizando críticamente lo que funciona y no", hat: "black" }
+                ]
+            },
+            {
+                text: "Ante una propuesta audaz, inmediatamente piensas:",
+                options: [
+                    { text: "¿Cuál es el plan para ejecutarla?", hat: "blue" },
+                    { text: "¿Hay datos que la respalden?", hat: "white" },
+                    { text: "¿Qué podría salir mal?", hat: "black" },
+                    { text: "¿Cómo se sentiría implementarla?", hat: "red" },
+                    { text: "¿Hay formas aún mejores de hacerlo?", hat: "green" }
+                ]
+            },
+            {
+                text: "Tu relación con la incertidumbre es:",
+                options: [
+                    { text: "Me incomoda, prefiero tener datos completos", hat: "white" },
+                    { text: "Me paraliza si no hay un plan claro", hat: "blue" },
+                    { text: "La veo como oportunidad para innovar", hat: "green" },
+                    { text: "Me enfoca en identificar riesgos", hat: "black" },
+                    { text: "La comparto y exploro con mi equipo", hat: "red" }
+                ]
+            },
+            {
+                text: "Lo que te hace sentir más vivo en el trabajo es:",
+                options: [
+                    { text: "Resolver un puzzle complejo con datos", hat: "white" },
+                    { text: "Descubrir algo completamente nuevo", hat: "green" },
+                    { text: "Ver que el equipo está feliz y motivado", hat: "red" },
+                    { text: "Cumplir un objetivo importante a tiempo", hat: "blue" },
+                    { text: "Haber prevenido un problema mayor", hat: "black" }
+                ]
+            },
+            {
+                text: "Cuando tu idea es rechazada, típicamente:",
+                options: [
+                    { text: "Pregunto qué datos les hicieron cambiar de opinión", hat: "white" },
+                    { text: "Intento entender cómo se sienten al respecto", hat: "red" },
+                    { text: "Veo si hay versiones mejoradas de la idea", hat: "green" },
+                    { text: "Analizo qué riesgos identificaron ellos", hat: "black" },
+                    { text: "Busco alinearme con la decisión final", hat: "blue" }
+                ]
+            },
+            {
+                text: "En un equipo de crisis, tu rol natural sería:",
+                options: [
+                    { text: "Dar estructura y claridad en el caos", hat: "blue" },
+                    { text: "Recopilar información precisa rápidamente", hat: "white" },
+                    { text: "Pensar en soluciones creativas no convencionales", hat: "green" },
+                    { text: "Anticipar lo que puede fallar después", hat: "black" },
+                    { text: "Mantener la moral y la cohesión del grupo", hat: "red" }
+                ]
+            },
+            {
+                text: "Lo que más valoras en un líder es que sea:",
+                options: [
+                    { text: "Inspirador y que vea posibilidades nuevas", hat: "green" },
+                    { text: "Empático y que realmente se preocupe por el equipo", hat: "red" },
+                    { text: "Estratégico y claro en la dirección", hat: "blue" },
+                    { text: "Riguroso y que no tolere mediocridad", hat: "black" },
+                    { text: "Basado en hechos y decisiones informadas", hat: "white" }
+                ]
+            },
+            {
+                text: "Cuando tienes éxito, lo atribuyes principalmente a:",
+                options: [
+                    { text: "Mi dedicación a seguir el proceso", hat: "blue" },
+                    { text: "Mi análisis cuidadoso de los datos", hat: "white" },
+                    { text: "Haber evitado riesgos importantes", hat: "black" },
+                    { text: "Haber pensado diferente que otros", hat: "green" },
+                    { text: "El buen ambiente que creé en el equipo", hat: "red" }
+                ]
+            },
+            {
+                text: "Tu mayor debilidad potencial es:",
+                options: [
+                    { text: "Perderme en detalles sin ver lo importante", hat: "white" },
+                    { text: "Ser demasiado crítico o pesimista", hat: "black" },
+                    { text: "No terminar las cosas, solo explorar ideas", hat: "green" },
+                    { text: "Ser demasiado sensible a los conflictos", hat: "red" },
+                    { text: "No ser flexible cuando es necesario", hat: "blue" }
+                ]
+            },
+            {
+                text: "El tipo de retroalimentación que más valoras es:",
+                options: [
+                    { text: "Basada en datos y observaciones específicas", hat: "white" },
+                    { text: "Que reconozca mi impacto en las personas", hat: "red" },
+                    { text: "Que me muestre formas nuevas de ver las cosas", hat: "green" },
+                    { text: "Que me ayude a mejorar y ejecutar mejor", hat: "blue" },
+                    { text: "Que me señale qué podría salir mal", hat: "black" }
+                ]
+            }
+        ];
+
+        const hatDescriptions = {
+            white: {
+                name: "Sombrero Blanco",
+                emoji: "⚪",
+                description: "Hechos, datos e información objetiva",
+                feedback: "Tu fortaleza está en la búsqueda de hechos y análisis objetivo. Eres alguien confiable cuando se necesita información precisa y datos concretos. Tu desafío es no perder la visión general enfocándote tanto en los detalles."
+            },
+            red: {
+                name: "Sombrero Rojo",
+                emoji: "🔴",
+                description: "Emociones, intuición y creatividad emocional",
+                feedback: "Tu mayor valor está en conectar emocionalmente y entender las motivaciones humanas. Tienes intuición fuerte y sabes qué se siente correcto. Tu desafío es equilibrar tus emociones con datos objetivos."
+            },
+            black: {
+                name: "Sombrero Negro",
+                emoji: "⚫",
+                description: "Pensamiento crítico y análisis de riesgos",
+                feedback: "Eres excelente identificando problemas y riesgos potenciales. Tu pensamiento crítico previene errores costosos. Tu desafío es permitir la exploración de nuevas ideas sin ser excesivamente negativo."
+            },
+            green: {
+                name: "Sombrero Verde",
+                emoji: "🟢",
+                description: "Creatividad, nuevas ideas e innovación",
+                feedback: "Tu mente es un motor de innovación y nuevas posibilidades. Ves oportunidades donde otros ven limitaciones. Tu desafío es convertir ideas en resultados prácticos y concretos."
+            },
+            blue: {
+                name: "Sombrero Azul",
+                emoji: "🔵",
+                description: "Control, proceso y dirección estratégica",
+                feedback: "Eres un líder natural que ve el cuadro completo y mantiene el enfoque. Sabes organizar, estructurar y llevar proyectos a término. Tu desafío es no ser tan rígido y permitir más flexibilidad cuando sea necesario."
+            }
+        };
+
+        let scores = { white: 0, red: 0, black: 0, green: 0, blue: 0 };
+        let currentQuestion = 0;
+        let selectedAnswers = [];
+
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        function renderQuestion() {
+            const question = questions[currentQuestion];
+            document.getElementById('questionText').textContent = question.text;
+
+            const shuffled = shuffleArray(question.options);
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+
+            shuffled.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'option';
+                button.textContent = option.text;
+                button.onclick = () => selectOption(index, option);
+                container.appendChild(button);
+            });
+
+            // Update progress
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+
+            // Update button visibility
+            document.getElementById('prevBtn').style.display = currentQuestion > 0 ? 'block' : 'none';
+            const nextBtn = document.getElementById('nextBtn');
+            nextBtn.textContent = currentQuestion === questions.length - 1 ? 'Ver Resultados →' : 'Siguiente →';
+        }
+
+        function selectOption(index, option) {
+            const options = document.querySelectorAll('.option');
+            options.forEach((opt, i) => {
+                opt.classList.toggle('selected', i === index);
+            });
+
+            if (!selectedAnswers[currentQuestion]) {
+                scores[option.hat] += 1;
+                selectedAnswers[currentQuestion] = option.hat;
+            } else {
+                const previousHat = selectedAnswers[currentQuestion];
+                if (previousHat !== option.hat) {
+                    scores[previousHat] -= 1;
+                    scores[option.hat] += 1;
+                    selectedAnswers[currentQuestion] = option.hat;
+                }
+            }
+        }
+
+        function showResults() {
+            document.getElementById('testSection').classList.remove('active');
+            document.getElementById('resultsSection').classList.add('active');
+
+            const sorted = Object.entries(scores)
+                .map(([hat, score]) => ({ hat, score }))
+                .sort((a, b) => b.score - a.score);
+
+            const resultsContainer = document.getElementById('resultsContainer');
+            resultsContainer.innerHTML = '';
+
+            sorted.slice(0, 3).forEach((item, index) => {
+                const hatInfo = hatDescriptions[item.hat];
+                const rankClass = ['rank-1', 'rank-2', 'rank-3'][index];
+                const rankText = ['🥇 1er lugar', '🥈 2do lugar', '🥉 3er lugar'][index];
+
+                const div = document.createElement('div');
+                div.className = 'hat-result';
+                div.innerHTML = `
+                    <div class="hat-rank ${rankClass}">${rankText}</div>
+                    <div class="hat-name">${hatInfo.emoji} ${hatInfo.name}</div>
+                    <div class="hat-description">${hatInfo.description}</div>
+                    <div class="hat-score">Puntuación: ${item.score} puntos</div>
+                `;
+                resultsContainer.appendChild(div);
+            });
+
+            // Generate detailed report
+            const topHat = sorted[0].hat;
+            const secondHat = sorted[1].hat;
+            const thirdHat = sorted[2].hat;
+            
+            generateDetailedReport(topHat, secondHat, thirdHat, scores);
+        }
+
+        function generateDetailedReport(topHat, secondHat, thirdHat, scores) {
+            const hatNames = {
+                white: "Pensamiento Blanco",
+                red: "Pensamiento Rojo",
+                black: "Pensamiento Negro",
+                green: "Pensamiento Verde",
+                blue: "Pensamiento Azul"
+            };
+
+            const reports = {
+                white: {
+                    profile: "Tu perfil como pensador blanco dominante significa que eres alguien que valora la objetividad, los hechos y la información clara. Confías en los datos y buscas siempre la verdad verificable en cualquier situación. Tu capacidad para recopilar, organizar y presentar información es una de tus mayores fortalezas.",
+                    strengths: "• Tomas decisiones basadas en hechos verificables, no en suposiciones\n• Eres confiable y alguien a quien otros recurren para información precisa\n• Tienes excelente memoria para detalles y datos importantes\n• Reduces significativamente las decisiones basadas en emociones o prejuicios\n• Tu análisis objetivo previene muchos errores",
+                    growth: "Tu desafío principal es no quedarte paralizado esperando datos perfectos que nunca llegarán. A veces necesitas actuar con información incompleta. Otro aspecto importante es aprender a comunicar los hechos de forma que resuenen emocionalmente con otros, no solo intelectualmente. No todos comprenden o valoran un dato de la misma forma que tú.",
+                    recommendations: "• Practica tomar decisiones con el 70% de la información disponible\n• Desarrolla tu inteligencia emocional para comunicar datos con impacto humano\n• Aprende a decir \"no sé\" sin sentir que pierdes credibilidad\n• Cultiva la curiosidad sobre las motivaciones y emociones de otros\n• Busca balance entre precisión y velocidad en tus análisis"
+                },
+                red: {
+                    profile: "Tu perfil como pensador rojo dominante indica que eres alguien profundamente consciente de las emociones, motivaciones e intuiciones. Conectas fácilmente con otros a nivel emocional y entiendes lo que la gente realmente siente, más allá de lo que dice. Tu sensibilidad es un superpoder que los demás valoran, aunque a veces lo vivas como una vulnerabilidad.",
+                    strengths: "• Tu intuición es sorprendentemente precisa y merece ser confiada\n• Creas espacios psicológicamente seguros donde otros se sienten valorados\n• Entiendes motivaciones humanas que otros no ven\n• Tu empatía previene conflictos antes de que escalen\n• Eres excelente mediador natural en desacuerdos",
+                    growth: "Tu principal desafío es aprender a equilibrar tus emociones con el análisis objetivo. A veces tus sentimientos válidos pueden nublar tu visión de los hechos reales. También tiende a absorber demasiadas emociones de otros, lo que puede dejarte agotado. Necesitas desarrollar límites sanos mientras mantienes tu autenticidad.",
+                    recommendations: "• Desarrolla habilidades de análisis de datos para complementar tu intuición\n• Practica a solicitar hechos concretos cuando tomes decisiones importantes\n• Aprende técnicas de inteligencia emocional para gestionar tu sensibilidad\n• Cultiva la resiliencia y establece límites emocionales claros\n• Documenta cuando tu intuición tuvo razón para desarrollar confianza en ella"
+                },
+                black: {
+                    profile: "Tu perfil como pensador negro dominante significa que tu mente está naturalmente sintonizada para identificar problemas, riesgos y todo lo que podría salir mal. Eres como un guardián que ve peligros donde otros ven oportunidades. Este pensamiento crítico es esencial en cualquier organización porque previene desastres.",
+                    strengths: "• Identificas riesgos antes que nadie, evitando pérdidas costosas\n• Tu pensamiento crítico mejora constantemente procesos y resultados\n• Eres excelente solucionador de problemas complejos\n• Tu rigor reduce significativamente errores e impacto negativo\n• Otros confían en ti para la revisión final de decisiones importantes",
+                    growth: "Tu desafío es encontrar balance entre precaución y acción. A veces tu negatividad puede paralizar iniciativas valiosas o desmoralizar equipos. El mundo necesita soñadores e innovadores además de guardianes. Aprende a decir \"sí, pero\" en lugar de solo \"no\" para ser más influyente en decisiones estratégicas.",
+                    recommendations: "• Practica identificar oportunidades, no solo problemas\n• Desarrolla habilidades de creatividad para ver soluciones, no solo riesgos\n• Aprende a presentar tus preocupaciones de forma que motive acción, no parálisis\n• Cultiva la confianza en otros y en procesos que funcionan\n• Equilibra tu pensamiento crítico con apreciación por lo que se hace bien"
+                },
+                green: {
+                    profile: "Tu perfil como pensador verde dominante revela a alguien cuya mente constantemente busca nuevas posibilidades, innovaciones y formas diferentes de hacer las cosas. Tu cerebro está naturalmente sintonizado con la creatividad y la exploración. Eres un generador de ideas que ve oportunidades donde otros ven solo el status quo.",
+                    strengths: "• Tu creatividad es tu mayor recurso y diferenciador\n• Ves oportunidades que otros pierden completamente\n• Traes frescura y energía a proyectos estancados\n• Tu pensamiento no convencional resuelve problemas complejos\n• Inspiras a otros a pensar diferente y más ampliamente",
+                    growth: "Tu desafío es convertir ideas brillantes en resultados concretos. A menudo tienes cien ideas pero completas pocas. También necesitas aprender a escuchar crítica sobre por qué algunas ideas no funcionan, sin que eso afecte tu confianza creativa. El mundo necesita tanto innovadores como implementadores.",
+                    recommendations: "• Desarrolla disciplina para completar proyectos, no solo iniciarlos\n• Aprende a escuchar crítica sin rechazarla automáticamente\n• Cultiva habilidades de análisis para evaluar viabilidad de ideas\n• Busca colaboradores que terminen lo que tú comienzas\n• Documenta tu proceso creativo para poder replicarlo"
+                },
+                blue: {
+                    profile: "Tu perfil como pensador azul dominante indica que eres alguien naturalmente orientado a la dirección, organización y control. Tu mente piensa en sistemas, procesos y cómo llevar las cosas a término. Eres un líder natural que mantiene el enfoque y hace que las cosas sucedan, independientemente de los obstáculos.",
+                    strengths: "• Mantienes el enfoque en lo importante mientras otros se distraen\n• Tu capacidad de organización y estructuración es excepcionalmente fuerte\n• Otros te siguen naturalmente porque confían en tu dirección\n• Logras objetivos consistentemente a través de procesos claros\n• Tu visión estratégica guía a equipos hacia resultados",
+                    growth: "Tu desafío es permitir más flexibilidad cuando es necesario. Tu necesidad de control puede sofocar creatividad o adaptación rápida. También tienes tendencia a ver todo en términos de procesos y eficiencia, a veces olvidando el aspecto humano. Necesitas aprender a soltar el control cuando otros tienen visiones diferentes que también son válidas.",
+                    recommendations: "• Practica flexibilidad en métodos mientras mantienes claridad en objetivos\n• Desarrolla empatía por perspectivas diferentes a la tuya\n• Aprende a delegar verdaderamente, no solo asignar tareas\n• Cultiva apreciación por la creatividad incluso si es \"ineficiente\"\n• Trabaja en tu receptividad a cambios necesarios en la estrategia"
+                }
+            };
+
+            const report = reports[topHat];
+            const detailedReportDiv = document.getElementById('detailedReport');
+            detailedReportDiv.innerHTML = `
+                <strong>Tu Perfil:</strong><br>${report.profile}<br><br>
+                <strong style="color: var(--color-text-primary);">Tus Fortalezas:</strong><br>${report.strengths.split('\n').join('<br>')}<br><br>
+                <strong style="color: var(--color-text-primary);">Áreas de Crecimiento:</strong><br>${report.growth}<br><br>
+                <strong style="color: var(--color-text-primary);">Recomendaciones Prácticas:</strong><br>${report.recommendations.split('\n').join('<br>')}
+            `;
+
+            // Generate recommendations for development
+            const recommendationsDiv = document.getElementById('recommendations');
+            const secondReport = reports[secondHat];
+            const thirdReport = reports[thirdHat];
+
+            recommendationsDiv.innerHTML = `
+                <p><strong style="color: var(--color-text-primary);">Integrando tu segundo sombrero (${hatNames[secondHat]}):</strong><br>
+                Mientras tu fortaleza principal es el pensamiento ${hatNames[topHat]}, tu segundo sombrero (${hatNames[secondHat]}) es igualmente importante. Estos dos estilos pueden ser complementarios. Aprende a activar deliberadamente tu ${hatNames[secondHat]} cuando sientas que te falta perspectiva.</p>
+
+                <p style="margin-top: 1rem;"><strong style="color: var(--color-text-primary);">Desarrollando tu tercer sombrero (${hatNames[thirdHat]}):</strong><br>
+                Tu tercer estilo (${hatNames[thirdHat]}) es menos natural para ti, pero representa una oportunidad de crecimiento. Cuando te encuentres en situaciones donde necesites este estilo, pide ayuda a colegas que lo dominan naturalmente. Con el tiempo, puedes desarrollar esta capacidad.</p>
+
+                <p style="margin-top: 1rem;"><strong style="color: var(--color-text-primary);">Tu camino hacia la maestría:</strong><br>
+                La verdadera excelencia no viene de perfeccionar un solo sombrero, sino de saber cuándo usar cada uno. Durante el próximo mes, intenta deliberadamente usar tu segundo sombrero en al menos una situación clave. Después de tres meses, tendrás más flexibilidad mental y serás más efectivo en diversas situaciones.</p>
+            `;
+
+            // Generate team dynamics insights
+            const teamDynamicsDiv = document.getElementById('teamDynamics');
+            const topHatNames = { white: "Blanco", red: "Rojo", black: "Negro", green: "Verde", blue: "Azul" };
+            
+            teamDynamicsDiv.innerHTML = `
+                <p><strong style="color: var(--color-text-primary);">Cómo colaboras con otros:</strong><br>
+                Otros tipos de pensadores pueden no funcionar igual que tú, y eso es lo mejor que les puede pasar a tu equipo. Alguien con pensamiento dominante en ${topHatNames[secondHat]} o ${topHatNames[thirdHat]} verá cosas que tú típicamente pierdes. En lugar de frustrarte, aprecia su perspectiva diferente como un regalo.</p>
+
+                <p style="margin-top: 1rem;"><strong style="color: var(--color-text-primary);">Tu rol ideal en equipo:</strong><br>
+                Tu estilo de pensamiento ${topHatNames[topHat]} te posiciona naturalmente como ${getTeamRole(topHat)}. Este es tu superpoder en contextos colaborativos. Pero también recuerda que los mejores equipos necesitan diversidad de pensamiento, no réplicas de ti.</p>
+
+                <p style="margin-top: 1rem;"><strong style="color: var(--color-text-primary);">Lo que tus colegas probablemente aprecian de ti:</strong><br>
+                ${getCollaboratorAppreciation(topHat)}</p>
+            `;
+
+            window.scrollTo(0, 0);
+        }
+
+        function getTeamRole(hat) {
+            const roles = {
+                white: "el investigador y verificador de hechos. Tu equipo depende de ti para información confiable.",
+                red: "el conectador emocional y mediador. Tu equipo necesita tu comprensión de dinámicas interpersonales.",
+                black: "el guardián de la calidad y riesgo. Tu equipo necesita tus advertencias para evitar peligros.",
+                green: "el innovador y generador de posibilidades. Tu equipo necesita tu creatividad para avanzar.",
+                blue: "el director y estratega. Tu equipo necesita tu visión clara y estructura para ejecutar."
+            };
+            return roles[hat];
+        }
+
+        function getCollaboratorAppreciation(hat) {
+            const appreciations = {
+                white: "Tu rigor en los detalles, tu confiabilidad absoluta en hechos, y tu capacidad de ver qué información realmente importa. Los colegas saben que pueden confiar en tus análisis sin reservas.",
+                red: "Tu capacidad de crear espacios seguros donde otros se sienten valorados, tu empatía genuina, y tu habilidad para reconocer cuando alguien está teniendo dificultades. Eres el corazón emocional del equipo.",
+                black: "Tu visión de riesgos que otros no ven, tu estándar de excelencia no negociable, y tu disposición a decir \"no\" cuando otros simplemente asumen que sí. Has salvado proyectos de fracasos al identificar problemas temprano.",
+                green: "Tu optimismo contagioso sobre lo posible, tu capacidad de romper patrones viejos, y tu habilidad de ver oportunidades donde otros ven solo obstáculos. Tu creatividad inspira a otros a pensar más ampliamente.",
+                blue: "Tu capacidad de mantener el enfoque cuando todo es caos, tu visión estratégica de cómo llegar a la meta, y tu disposición de llevar la responsabilidad de hacer que las cosas sucedan. Las personas saben que contigo hay claridad y dirección."
+            };
+            return appreciations[hat];
+        }
+
+        document.getElementById('nextBtn').onclick = () => {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        };
+
+        document.getElementById('prevBtn').onclick = () => {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                renderQuestion();
+            }
+        };
+
+        renderQuestion();
+    </script>
+</body>
+</html>
